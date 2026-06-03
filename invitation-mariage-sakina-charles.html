@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariage – K. Sakina & N. Charles | 25 Juin 2026</title>
+<style>
+:root {
+  --gold:        #c8903a;
+  --gold-light:  #e8c070;
+  --gold-pale:   #f5e8c0;
+  --gold-shine:  #fff0c0;
+  --rose:        #e8809a;
+  --rose-soft:   #f0a0b5;
+  --rose-pale:   #fdf0f4;
+  --rose-blush:  #fce8ee;
+  --rose-deep:   #c05878;
+  --white:       #ffffff;
+  --pearl:       #fdfaf8;
+  --silk:        #faf5f7;
+  --ivory:       #fef9f5;
+  --text-dark:   #2c1a22;
+  --text-mid:    #7a4a5a;
+  --text-soft:   #a07080;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+  position:relative; overflow-x:hidden;
+
+  /* Milky white-to-pink gradient like the rose photo */
+  background:
+    radial-gradient(ellipse at 0% 0%,   rgba(255,200,215,0.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%,  rgba(255,240,200,0.5) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 100%, rgba(248,180,200,0.4) 0%, transparent 55%),
+    linear-gradient(160deg, #fff5f7 0%, #fffaf5 40%, #fff0f5 70%, #fdf5f0 100%);
+}
+
+/* ══════════════════
+   ANIMATED PETALS BG
+══════════════════ */
+#petal-canvas {
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+}
+.petal {
+  position:absolute;
+  opacity:0;
+  animation: petalFall linear infinite;
+  user-select:none;
+  font-size:20px;
+  filter: drop-shadow(0 2px 6px rgba(200,100,130,0.25));
+}
+@keyframes petalFall {
+  0%   { transform:translateY(-60px) rotate(0deg) translateX(0px); opacity:0; }
+  8%   { opacity:0.75; }
+  85%  { opacity:0.6; }
+  100% { transform:translateY(105vh) rotate(420deg) translateX(40px); opacity:0; }
+}
+
+/* ══════════════════
+   GOLD DUST SPARKLES
+══════════════════ */
+.sparkle {
+  position:fixed; border-radius:50%; pointer-events:none; z-index:0;
+  background: radial-gradient(circle, var(--gold-light), transparent);
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0; transform:scale(0.3); }
+  50%     { opacity:0.7; transform:scale(1); }
+}
+
+/* ══════════════════
+   OUTER FRAME
+══════════════════ */
+.outer-wrap {
+  position:relative; z-index:2;
+  max-width:610px; width:100%;
+  animation: riseIn 1.3s cubic-bezier(.3,0,.2,1) forwards;
+  opacity:0; transform:translateY(28px) scale(0.97);
+}
+@keyframes riseIn { to { opacity:1; transform:translateY(0) scale(1); } }
+
+/* multi-layer border: gold > rose > pearl */
+.frame-gold {
+  padding:3px; border-radius:16px;
+  background: linear-gradient(135deg,
+    var(--gold) 0%, var(--gold-light) 25%,
+    var(--rose-soft) 50%, var(--gold-light) 75%, var(--gold) 100%);
+  box-shadow:
+    0 0 0 1px rgba(200,144,58,0.3),
+    0 8px 40px rgba(200,100,130,0.18),
+    0 20px 60px rgba(200,144,58,0.12),
+    0 4px 80px rgba(0,0,0,0.06);
+}
+.frame-rose {
+  padding:2px; border-radius:14px;
+  background: linear-gradient(135deg,
+    rgba(240,160,181,0.7), rgba(255,255,255,0.9),
+    rgba(240,160,181,0.6), rgba(255,255,255,0.95));
+}
+
+/* ══════════════════
+   INNER CARD
+══════════════════ */
+.inner-card {
+  background:
+    radial-gradient(ellipse at 15% 5%,  rgba(255,210,225,0.35) 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 95%, rgba(248,225,190,0.3)  0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.9)  0%, transparent 70%),
+    var(--pearl);
+  border-radius:12px;
+  padding:42px 34px 36px;
+  position:relative; overflow:hidden;
+}
+
+/* subtle rose watermark */
+.inner-card::before {
+  content:'';
+  position:absolute; inset:0; border-radius:12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='80' ry='80' fill='none' stroke='rgba(220,140,160,0.06)' stroke-width='2'/%3E%3Cellipse cx='100' cy='100' rx='55' ry='55' fill='none' stroke='rgba(220,140,160,0.05)' stroke-width='1.5'/%3E%3C/svg%3E")
+    center center / 340px 340px no-repeat;
+  pointer-events:none; z-index:0;
+}
+.inner-card > * { position:relative; z-index:1; }
+
+/* ── CORNER ORNAMENTS ── */
+.corner { position:absolute; pointer-events:none; z-index:4; width:56px; height:56px; }
+.c-tl { top:10px; left:10px; }
+.c-tr { top:10px; right:10px; transform:scaleX(-1); }
+.c-bl { bottom:10px; left:10px; transform:scaleY(-1); }
+.c-br { bottom:10px; right:10px; transform:scale(-1,-1); }
+
+/* ── TOP FLORAL HEADER ── */
+.top-header {
+  margin:-42px -34px 28px;
+  padding:12px 20px 10px;
+  text-align:center;
+  background: linear-gradient(to bottom,
+    rgba(248,200,215,0.5) 0%,
+    rgba(255,240,245,0.3) 60%,
+    transparent 100%);
+  border-bottom:1px solid rgba(200,144,58,0.2);
+  font-size:20px; letter-spacing:7px;
+  position:relative; z-index:1;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes slideDown { to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn    { to { opacity:1; } }
+
+/* ── SCRIPTURE ── */
+.sc-kw {
+  text-align:center; font-size:13px; font-style:italic;
+  color:var(--text-dark); line-height:1.7;
+  animation: slideDown .9s ease .3s both; opacity:0; transform:translateY(-8px);
+}
+.sc-fr {
+  text-align:center; font-size:13px; font-style:italic;
+  color:var(--rose-deep); line-height:1.7; margin-top:7px;
+  animation: slideDown .9s ease .5s both; opacity:0; transform:translateY(-8px);
+}
+
+/* ── DIVIDERS ── */
+.heart-div {
+  display:flex; align-items:center; gap:10px;
+  margin:13px 0; color:var(--rose); font-size:14px;
+}
+.heart-div::before,.heart-div::after {
+  content:''; flex:1; height:1px;
+  background: linear-gradient(to right, transparent, var(--rose-soft), transparent);
+}
+.gold-line {
+  height:1px; margin:16px auto; width:82%;
+  background: linear-gradient(to right,
+    transparent, var(--gold), var(--rose-soft), var(--gold), transparent);
+}
+
+/* ── FAMILIES ── */
+.families {
+  display:grid; grid-template-columns:1fr 1px 1fr;
+  margin:14px 0;
+  animation: fadeIn .9s ease .7s both; opacity:0;
+}
+.family-col { text-align:center; padding:0 14px; }
+.fam-div {
+  background: linear-gradient(to bottom, transparent, var(--rose-soft), transparent);
+  opacity:.5; position:relative;
+}
+.fam-div::after {
+  content:'♥'; position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  color:var(--rose); font-size:11px;
+  background:var(--pearl); padding:3px 0;
+}
+.fam-intro     { font-size:11.5px; color:var(--text-soft); font-style:italic; }
+.fam-name      { font-size:12.5px; font-weight:700; color:var(--text-dark); margin:4px 0 2px; line-height:1.3; }
+.fam-connector { font-size:11.5px; color:var(--rose-deep); font-style:italic; }
+.fam-msg       { font-size:11.5px; color:var(--text-mid); margin-top:4px; line-height:1.4; }
+
+/* ── NAMES ── */
+.names-section {
+  text-align:center; margin:8px 0;
+  animation: fadeIn .9s ease 1s both; opacity:0;
+  position:relative;
+}
+/* rose glow halo behind names */
+.name-halo {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:420px; height:140px;
+  background: radial-gradient(ellipse,
+    rgba(232,128,154,0.18) 0%,
+    rgba(248,200,210,0.08) 40%,
+    transparent 70%);
+  pointer-events:none;
+}
+.bride-name, .groom-name {
+  font-size:52px; font-weight:900; letter-spacing:5px; line-height:1.05;
+  background: linear-gradient(160deg,
+    var(--text-dark) 0%, #4a2030 40%, var(--rose-deep) 70%, #3a1828 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter: drop-shadow(0 2px 8px rgba(180,80,110,0.2));
+}
+.na-et {
+  font-size:22px; color:var(--rose); margin:5px 0;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  font-style:italic; letter-spacing:2px;
+}
+.na-et::before { content:''; flex:1; max-width:70px; height:1px; background:linear-gradient(to right, transparent, var(--rose)); }
+.na-et::after  { content:''; flex:1; max-width:70px; height:1px; background:linear-gradient(to left,  transparent, var(--rose)); }
+
+/* ── RINGS ── */
+.rings-wrap {
+  text-align:center; margin:8px 0;
+  filter: drop-shadow(0 4px 14px rgba(200,144,58,0.35));
+  animation: ringFloat 3s ease-in-out infinite;
+}
+@keyframes ringFloat {
+  0%,100% { transform:translateY(0); }
+  50%     { transform:translateY(-5px); }
+}
+
+/* ── DETAILS ── */
+.details-grid {
+  display:grid; grid-template-columns:1fr auto 1fr; gap:12px;
+  align-items:start; margin:16px 0;
+  animation: fadeIn .9s ease 1.2s both; opacity:0;
+}
+.detail-col { display:flex; flex-direction:column; gap:14px; }
+.detail-item { display:flex; flex-direction:column; gap:3px; }
+.detail-hdr  { display:flex; align-items:center; gap:7px; }
+.d-icon  { color:var(--rose); font-size:15px; flex-shrink:0; }
+.d-title { font-size:10.5px; font-weight:700; color:var(--text-dark); letter-spacing:1px; text-transform:uppercase; }
+.d-body  { font-size:12px; color:var(--text-mid); padding-left:22px; line-height:1.5; font-style:italic; }
+
+/* date block — like a ring box */
+.date-center {
+  text-align:center; min-width:100px;
+  background: linear-gradient(160deg, #fff8f5, #fef5f8, #fff5f0);
+  border:1px solid rgba(200,144,58,0.35);
+  padding:16px 10px; border-radius:12px;
+  box-shadow:
+    0 4px 20px rgba(200,100,130,0.1),
+    0 0 0 1px rgba(248,200,215,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  position:relative;
+}
+.date-center::before {
+  content:''; position:absolute; inset:4px; border-radius:8px;
+  border:1px solid rgba(200,144,58,0.2); pointer-events:none;
+}
+.date-center::after {
+  content:'♥'; position:absolute; bottom:-11px; left:50%;
+  transform:translateX(-50%); color:var(--rose); font-size:13px;
+  background:var(--pearl); padding:0 4px;
+}
+.date-num   { font-size:38px; font-weight:900; color:var(--rose-deep); line-height:1; }
+.date-mo-rw { font-size:10.5px; letter-spacing:2px; color:var(--gold); margin:3px 0 0; text-transform:uppercase; }
+.date-yr    { font-size:19px; font-weight:700; color:var(--text-dark); line-height:1.2; }
+.date-sep   { height:1px; background:linear-gradient(to right,transparent,var(--rose-soft),transparent); margin:7px auto; width:55%; }
+.date-mo-fr { font-size:10.5px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+
+/* ── CLOSING ── */
+.closing {
+  text-align:center; margin-top:14px;
+  animation: fadeIn .9s ease 1.4s both; opacity:0;
+}
+.closing-kin { font-size:14px; font-weight:700; color:var(--text-dark); margin-bottom:4px; }
+.closing-fr  { font-size:13px; font-style:italic; color:var(--rose-deep); }
+
+/* ── CONTACTS ── */
+.contacts-sec {
+  margin-top:16px;
+  animation: fadeIn .9s ease 1.6s both; opacity:0;
+}
+.contacts-title {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin-bottom:10px; font-size:10px; letter-spacing:3px; color:var(--text-mid);
+}
+.contacts-title::before,.contacts-title::after {
+  content:''; flex:1; height:1px;
+  background:linear-gradient(to right,transparent,var(--rose-soft),transparent);
+}
+.contacts-grid { display:grid; grid-template-columns:1fr 1px 1fr; }
+.contact-col  { text-align:center; padding:0 8px; }
+.contact-name { font-size:11.5px; font-weight:700; letter-spacing:1px; color:var(--text-dark); margin-bottom:3px; }
+.contact-num  { font-size:13px; color:var(--text-mid); line-height:1.7; font-style:italic; }
+.contact-num a { color:var(--text-mid); text-decoration:none; display:block; transition:color .2s; }
+.contact-num a:hover { color:var(--rose-deep); }
+.contact-div  { background:linear-gradient(to bottom,transparent,var(--rose-soft),transparent); opacity:.5; }
+
+/* ══ RSVP ══ */
+.rsvp-sec {
+  margin-top:22px;
+  animation: fadeIn .9s ease 1.8s both; opacity:0;
+}
+.rsvp-title {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin-bottom:14px; font-size:10px; letter-spacing:3px; color:var(--text-mid); text-transform:uppercase;
+}
+.rsvp-title::before,.rsvp-title::after {
+  content:''; flex:1; height:1px;
+  background:linear-gradient(to right,transparent,var(--rose-soft),transparent);
+}
+.rsvp-sub {
+  text-align:center; font-size:13.5px; font-style:italic;
+  color:var(--text-mid); margin-bottom:16px; line-height:1.6;
+}
+.rsvp-presence { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+.presence-btn {
+  border:1.5px solid rgba(232,128,154,0.4);
+  background: linear-gradient(135deg, rgba(252,232,238,0.8), rgba(255,248,245,0.9));
+  cursor:pointer; padding:14px 8px; border-radius:10px;
+  font-size:14px; color:var(--text-dark);
+  transition:all .3s; display:flex; flex-direction:column; align-items:center; gap:5px;
+  font-family:'Palatino Linotype',Palatino,Georgia,serif;
+  box-shadow:0 2px 10px rgba(200,100,130,0.08);
+}
+.presence-btn .icon { font-size:24px; }
+.presence-btn:hover,.presence-btn.selected {
+  background:linear-gradient(135deg, var(--rose-deep), var(--rose));
+  color:#fff; border-color:var(--rose-deep);
+  box-shadow:0 6px 20px rgba(192,88,120,0.35);
+  transform:translateY(-2px);
+}
+
+.field-group { display:flex; flex-direction:column; gap:4px; margin-bottom:12px; }
+.field-label { font-size:10px; letter-spacing:1.5px; color:var(--rose-deep); text-transform:uppercase; }
+.field-input,.field-select,.field-textarea {
+  border:1px solid rgba(200,144,58,0.25);
+  background:rgba(255,255,255,0.85);
+  padding:11px 13px; font-size:14px; color:var(--text-dark);
+  border-radius:8px; outline:none; transition:all .2s; width:100%;
+  font-family:'Palatino Linotype',Palatino,Georgia,serif;
+  box-shadow:inset 0 1px 3px rgba(200,100,130,0.06);
+}
+.field-input:focus,.field-select:focus,.field-textarea:focus {
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px rgba(232,128,154,0.12), inset 0 1px 3px rgba(200,100,130,0.06);
+}
+.field-textarea { resize:vertical; min-height:65px; }
+
+.submit-btn {
+  width:100%;
+  background:linear-gradient(135deg, var(--rose-deep) 0%, var(--rose) 50%, var(--gold) 100%);
+  color:#fff; border:none;
+  padding:15px; font-size:11.5px; letter-spacing:2.5px; cursor:pointer;
+  border-radius:10px; margin-top:4px; transition:all .3s;
+  font-family:'Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:700; text-transform:uppercase;
+  box-shadow:0 4px 20px rgba(192,88,120,0.3);
+}
+.submit-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(192,88,120,0.45);
+}
+
+.success-msg {
+  display:none; text-align:center; padding:22px 16px;
+  background:linear-gradient(135deg, rgba(252,232,238,0.9), rgba(255,248,240,0.9));
+  border:1px solid rgba(200,144,58,0.3);
+  color:var(--text-dark); border-radius:12px; margin-top:8px;
+  box-shadow:0 4px 20px rgba(200,100,130,0.1);
+}
+.success-msg.visible { display:block; }
+.success-msg .s-icon { font-size:36px; margin-bottom:10px; }
+.success-msg h3 { font-size:15px; letter-spacing:2px; margin-bottom:8px; color:var(--rose-deep); }
+.success-msg p  { font-size:14px; font-style:italic; line-height:1.6; color:var(--text-mid); }
+.success-msg .wa-hint { margin-top:12px; padding:10px; background:rgba(200,144,58,0.1); border-radius:6px; font-size:12px; color:var(--gold); }
+
+/* BOTTOM HEADER */
+.bottom-header {
+  margin:26px -34px -36px;
+  padding:10px 20px 12px;
+  text-align:center; font-size:20px; letter-spacing:7px;
+  background:linear-gradient(to top,
+    rgba(248,200,215,0.5) 0%,
+    rgba(255,245,248,0.3) 60%,
+    transparent 100%);
+  border-top:1px solid rgba(200,144,58,0.2);
+}
+
+@media(max-width:480px){
+  .inner-card { padding:30px 18px 28px; }
+  .bride-name,.groom-name { font-size:38px; letter-spacing:3px; }
+  .date-num { font-size:32px; }
+  .top-header { margin:-30px -18px 22px; }
+  .bottom-header { margin:22px -18px -28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED PETALS -->
+<div id="petal-canvas"></div>
+<div id="sparkle-wrap"></div>
+
+<div class="outer-wrap">
+ <div class="frame-gold">
+  <div class="frame-rose">
+   <div class="inner-card">
+
+    <!-- Corners -->
+    <div class="corner c-tl"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 53L3 3L53 3" stroke="#c8903a" stroke-width="1.5"/>
+      <path d="M9 47L9 9L47 9" stroke="rgba(232,128,154,0.5)" stroke-width="1"/>
+      <circle cx="9" cy="9" r="3" fill="#e8809a"/>
+      <path d="M18 9 Q13 3 9 9 Q15 15 18 9Z" fill="#c8903a"/>
+    </svg></div>
+    <div class="corner c-tr"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 53L3 3L53 3" stroke="#c8903a" stroke-width="1.5"/>
+      <path d="M9 47L9 9L47 9" stroke="rgba(232,128,154,0.5)" stroke-width="1"/>
+      <circle cx="9" cy="9" r="3" fill="#e8809a"/>
+    </svg></div>
+    <div class="corner c-bl"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 53L3 3L53 3" stroke="#c8903a" stroke-width="1.5"/>
+      <path d="M9 47L9 9L47 9" stroke="rgba(232,128,154,0.5)" stroke-width="1"/>
+      <circle cx="9" cy="9" r="3" fill="#e8809a"/>
+    </svg></div>
+    <div class="corner c-br"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 53L3 3L53 3" stroke="#c8903a" stroke-width="1.5"/>
+      <path d="M9 47L9 9L47 9" stroke="rgba(232,128,154,0.5)" stroke-width="1"/>
+      <circle cx="9" cy="9" r="3" fill="#e8809a"/>
+    </svg></div>
+
+    <div class="top-header">🌹 🌸 💍 🌸 🌹</div>
+
+    <!-- SCRIPTURE -->
+    <div class="sc-kw">
+      "Umugozi w'inyabutatu ntucika vuba."<br>
+      <span style="font-size:11px;font-style:normal;color:#a07888;">(Umubwiriza 4:12)</span>
+    </div>
+    <div class="heart-div">♥</div>
+    <div class="sc-fr">
+      "De plus, un cordon triple ne se rompt pas vite."<br>
+      <span style="font-size:11px;font-style:normal;color:#b09080;">(Ecclésiaste 4:12)</span>
+    </div>
+
+    <div class="gold-line"></div>
+
+    <!-- FAMILIES -->
+    <div class="families">
+      <div class="family-col">
+        <div class="fam-intro">Umuryango wa</div>
+        <div class="fam-name">KIYONGA RUMANO EVARISTE</div>
+        <div class="fam-connector">n'uwa</div>
+        <div class="fam-name">BUDEYI SAMUEL</div>
+        <div class="fam-msg">yishimiye kubatumira<br>mu bukwe bw'abana babo :</div>
+      </div>
+      <div class="fam-div"></div>
+      <div class="family-col">
+        <div class="fam-intro">La famille de</div>
+        <div class="fam-name">KIYONGA RUMANO EVARISTE</div>
+        <div class="fam-connector">et la famille de</div>
+        <div class="fam-name">BUDEYI SAMUEL</div>
+        <div class="fam-msg">ont la joie de vous inviter au<br>mariage de leurs enfants :</div>
+      </div>
+    </div>
+
+    <div class="gold-line"></div>
+
+    <!-- NAMES -->
+    <div class="names-section">
+      <div class="name-halo"></div>
+      <div class="bride-name">K. SAKINA</div>
+      <div class="na-et">na &nbsp;/&nbsp; et</div>
+      <div class="groom-name">N. CHARLES</div>
+    </div>
+
+    <!-- RINGS SVG — gold & rose like photo -->
+    <div class="rings-wrap">
+      <svg width="100" height="56" viewBox="0 0 100 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ring1" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#f5e8c0"/>
+            <stop offset="30%"  stop-color="#e8c070"/>
+            <stop offset="60%"  stop-color="#c8903a"/>
+            <stop offset="100%" stop-color="#f0d080"/>
+          </linearGradient>
+          <linearGradient id="ring2" x1="48" y1="0" x2="100" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#f0d080"/>
+            <stop offset="40%"  stop-color="#c8903a"/>
+            <stop offset="70%"  stop-color="#e8c070"/>
+            <stop offset="100%" stop-color="#f5e8c0"/>
+          </linearGradient>
+          <filter id="soft-glow">
+            <feGaussianBlur stdDeviation="1.8" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- shadows -->
+        <ellipse cx="32" cy="52" rx="22" ry="3" fill="rgba(180,100,120,0.12)"/>
+        <ellipse cx="68" cy="52" rx="22" ry="3" fill="rgba(180,100,120,0.12)"/>
+        <!-- rings -->
+        <circle cx="32" cy="27" r="22" stroke="url(#ring1)" stroke-width="5" fill="none" filter="url(#soft-glow)"/>
+        <circle cx="68" cy="27" r="22" stroke="url(#ring2)" stroke-width="5" fill="none" filter="url(#soft-glow)"/>
+        <!-- shine spots -->
+        <ellipse cx="22" cy="17" rx="5" ry="3" fill="rgba(255,255,255,0.45)" transform="rotate(-30,22,17)"/>
+        <ellipse cx="78" cy="17" rx="5" ry="3" fill="rgba(255,255,255,0.45)" transform="rotate(30,78,17)"/>
+        <!-- heart -->
+        <text x="50" y="34" text-anchor="middle" font-size="13" fill="#c05878" filter="url(#soft-glow)">♥</text>
+      </svg>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="details-grid">
+      <div class="detail-col">
+        <div class="detail-item">
+          <div class="detail-hdr"><span class="d-icon">🕓</span><span class="d-title">SAA KUMI (16H00)</span></div>
+          <div class="d-body">Discours Y'ishyingiranwa no kwakira abatumiwe.</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-hdr"><span class="d-icon">📍</span><span class="d-title">AHO BIZABERA</span></div>
+          <div class="d-body">Jasper Palace, Rebero</div>
+        </div>
+      </div>
+      <div class="date-center">
+        <div class="date-num">25</div>
+        <div class="date-mo-rw">KAMENA</div>
+        <div class="date-yr">2026</div>
+        <div class="date-sep"></div>
+        <div class="date-num">25</div>
+        <div class="date-mo-fr">JUIN</div>
+        <div class="date-yr">2026</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-item">
+          <div class="detail-hdr"><span class="d-icon">🕓</span><span class="d-title">À 16H00</span></div>
+          <div class="d-body">Discours biblique de mariage suivi de la réception des invités.</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-hdr"><span class="d-icon">📍</span><span class="d-title">LIEU</span></div>
+          <div class="d-body">Jasper Palace, Rebero</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-line"></div>
+
+    <!-- CLOSING -->
+    <div class="closing">
+      <div class="closing-kin">Kwifatanya natwe bizadushimisha !!</div>
+      <div class="closing-fr">Votre présence à cette heureuse occasion nous comblera de joie !!</div>
+    </div>
+
+    <!-- CONTACTS -->
+    <div class="contacts-sec">
+      <div class="contacts-title">🌹 &nbsp; CONTACTS &nbsp; 🌹</div>
+      <div class="contacts-grid">
+        <div class="contact-col">
+          <div class="contact-name">SAKINA :</div>
+          <div class="contact-num">
+            <a href="tel:+250789477687">+250 789 477 687</a>
+            <a href="tel:+250795959799">+250 795 959 799</a>
+          </div>
+        </div>
+        <div class="contact-div"></div>
+        <div class="contact-col">
+          <div class="contact-name">CHARLES :</div>
+          <div class="contact-num">
+            <a href="tel:+250783939465">+250 783 939 465</a>
+            <a href="tel:+250788606863">+250 788 606 863</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp-sec">
+      <div class="gold-line" style="margin-top:0;"></div>
+      <div class="rsvp-title">✉ &nbsp; CONFIRMEZ VOTRE PRÉSENCE &nbsp; ✉</div>
+      <p class="rsvp-sub">
+        Serez-vous parmi nous le <strong style="color:var(--rose-deep)">25 Juin 2026</strong> ?<br>
+        <span style="font-size:12px;color:var(--rose);">Kuzaza mu bukwe bwacu ?</span>
+      </p>
+      <div class="rsvp-presence">
+        <button class="presence-btn" id="btn-oui" onclick="selectPresence('oui')">
+          <span class="icon">🥂</span>
+          <strong>Oui, j'y serai !</strong>
+          <small style="font-size:11px;opacity:.75;">Nzaza !!</small>
+        </button>
+        <button class="presence-btn" id="btn-non" onclick="selectPresence('non')">
+          <span class="icon">😔</span>
+          <strong>Absent(e)</strong>
+          <small style="font-size:11px;opacity:.75;">Sinzashobora</small>
+        </button>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Nom complet *</label>
+        <input class="field-input" id="rsvp-name" type="text" placeholder="Votre nom et prénom">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Téléphone / WhatsApp</label>
+        <input class="field-input" id="rsvp-phone" type="tel" placeholder="+250 / +243 ...">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Nombre de personnes</label>
+        <select class="field-select" id="rsvp-guests">
+          <option value="">Sélectionner...</option>
+          <option value="1">1 personne (moi seul·e)</option>
+          <option value="2">2 personnes</option>
+          <option value="3">3 personnes</option>
+          <option value="4">4 personnes</option>
+          <option value="5+">5 personnes et plus</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Message aux mariés (optionnel)</label>
+        <textarea class="field-textarea" id="rsvp-msg" placeholder="Un mot pour Sakina & Charles..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitRSVP()">✦ &nbsp; ENVOYER MA CONFIRMATION &nbsp; ✦</button>
+      <div class="success-msg" id="rsvp-success">
+        <div class="s-icon">🎊</div>
+        <h3>MERCI !</h3>
+        <p id="rsvp-success-text">Votre réponse a bien été enregistrée.</p>
+        <div class="wa-hint">📱 WhatsApp s'ouvre — appuyez <strong>Envoyer</strong> pour confirmer à Sakina.</div>
+      </div>
+    </div>
+
+    <div class="bottom-header">🌹 🌸 💍 🌸 🌹</div>
+
+   </div><!-- inner-card -->
+  </div><!-- frame-rose -->
+ </div><!-- frame-gold -->
+</div><!-- outer-wrap -->
+
+<script>
+/* ── FLOATING PETALS ── */
+const petals = ['🌸','🌹','🌷','🪷','✿'];
+const pc = document.getElementById('petal-canvas');
+for(let i=0;i<22;i++){
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.textContent = petals[Math.floor(Math.random()*petals.length)];
+  const sz  = 32 + Math.random()*36;
+  const dur = 10 + Math.random()*16;
+  el.style.cssText = `left:${Math.random()*100}vw;font-size:${sz}px;animation-duration:${dur}s;animation-delay:${Math.random()*18}s;`;
+  pc.appendChild(el);
+}
+
+/* ── GOLD SPARKLES ── */
+const sw = document.getElementById('sparkle-wrap');
+for(let i=0;i<16;i++){
+  const s=document.createElement('div'); s.className='sparkle';
+  const sz=3+Math.random()*5;
+  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${sz}px;height:${sz}px;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s;`;
+  sw.appendChild(s);
+}
+
+/* ── RSVP ── */
+const SAKINA_WA='250789477687';
+function waLink(t){return'https://wa.me/'+SAKINA_WA+'?text='+encodeURIComponent(t);}
+let rsvpChoice=null;
+function selectPresence(v){
+  rsvpChoice=v;
+  document.getElementById('btn-oui').classList.toggle('selected',v==='oui');
+  document.getElementById('btn-non').classList.toggle('selected',v==='non');
+}
+function submitRSVP(){
+  const name=document.getElementById('rsvp-name').value.trim();
+  const phone=document.getElementById('rsvp-phone').value.trim();
+  const guests=document.getElementById('rsvp-guests').value||'1';
+  const msg=document.getElementById('rsvp-msg').value.trim();
+  if(!name){alert('Veuillez entrer votre nom.');return;}
+  if(!rsvpChoice){alert('Veuillez indiquer si vous serez présent(e).');return;}
+  const presence=rsvpChoice==='oui'?'✅ JE SERAI PRÉSENT(E) — '+guests+' pers.':'❌ Je ne pourrai malheureusement pas venir';
+  let wa='🌹 *RSVP – Mariage Sakina & Charles*\n📅 25 Juin 2026 | Jasper Palace, Rebero\n\n';
+  wa+='👤 Nom : '+name+'\n';
+  if(phone) wa+='📞 Tel : '+phone+'\n';
+  wa+=presence+'\n';
+  if(msg) wa+='💬 '+msg+'\n';
+  wa+='\n_(Envoyé depuis l\'invitation numérique)_';
+  const txt=rsvpChoice==='oui'
+    ?'Merci <strong>'+name+'</strong> ! Votre présence nous comble de joie 🌹<br>À bientôt le 25 Juin !'
+    :'Merci <strong>'+name+'</strong> pour votre réponse.<br>Vous serez dans nos prières ♥';
+  document.getElementById('rsvp-success-text').innerHTML=txt;
+  document.querySelectorAll('.rsvp-presence,.rsvp-sub,.field-group,.submit-btn').forEach(el=>el.style.display='none');
+  document.getElementById('rsvp-success').classList.add('visible');
+  setTimeout(()=>{window.open(waLink(wa),'_blank');},600);
+}
+</script>
+</body>
+</html>
